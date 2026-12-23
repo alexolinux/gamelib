@@ -9,7 +9,7 @@ services:
       - mongo_data:/data/db
     restart: unless-stopped
     networks:
-      - xlocal
+      - net
 
   backend:
     build:
@@ -31,7 +31,7 @@ services:
       - mongodb
     restart: unless-stopped
     networks:
-      - xlocal
+      - net
   
   frontend:
     build:
@@ -51,7 +51,7 @@ services:
       - backend
     restart: unless-stopped
     networks:
-      - xlocal
+      - net
 
 # Volumes
 volumes:
@@ -60,5 +60,6 @@ volumes:
 
 # Networks
 networks:
-  xlocal:
+  net:
+    name: ${DOCKER_NETWORK}
     driver: bridge
