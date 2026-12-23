@@ -12,8 +12,8 @@
 # Service name in your docker-compose.yml
 DB_SERVICE_NAME="mongodb"
 
-# Default Docker network (often prefixed by the project name)
-DOCKER_NETWORK="gamelib_gamelib_network"
+# Default Docker network (replace for your defined docker network name)
+DOCKER_NETWORK="${DOCKER_NETWORK}"
 
 # Directory to store backups in the host
 BACKUP_DIR="$(pwd)/backups/database"
