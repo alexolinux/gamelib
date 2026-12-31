@@ -1,5 +1,6 @@
 # Use an official Node.js runtime as a parent image
-FROM node:20
+ARG NODE_VERSION=27.0.0-alpha.0.5.0-alpine3.25
+FROM node:${NODE_VERSION}
 
 # Set the working directory
 WORKDIR /usr/src/app
