@@ -13,16 +13,16 @@
 DB_SERVICE_NAME="mongodb"
 
 # Default Docker network (replace for your defined docker network name)
-DOCKER_NETWORK="${DOCKER_NETWORK}"
+DOCKER_NETWORK="${DOCKER_NETWORK:-gamelib}"
 
 # Directory to store backups in the host
-BACKUP_DIR="$(pwd)/backups/database"
+BACKUP_DIR="$(pwd)/backup/database"
 
 # Database name
 DB_NAME="gamelib"
 
 # Number of days to keep backups
-DAYS_TO_KEEP=7
+DAYS_TO_KEEP=5
 
 # --- Logic ---
 
@@ -152,3 +152,4 @@ case "$1" in
         exit 1
         ;;
 esac
+
